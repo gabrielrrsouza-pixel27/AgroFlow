@@ -2,7 +2,7 @@
 
 ## Ponto de partida
 
-Hoje, `AreaAgricola` calcula as áreas e verifica as condições de ocupação em `operacaoPermitida()`. O `Main` cria a área do exemplo e usa o resultado no seu `if/else` para exibir a mensagem correspondente. Os dados ficam em memória durante a execução.
+Hoje, `AreaAgricola` calcula as áreas e verifica as condições de ocupação em `operacaoPermitida()`. O `Main`, no pacote `com.agroflow`, cria a área do exemplo e usa o resultado no seu `if/else` para exibir a mensagem correspondente. O código está organizado no padrão Java `backend/src/main/java`, com o domínio em `com.agroflow.model`. Os dados ficam em memória durante a execução.
 
 ## Arquitetura proposta
 
@@ -19,7 +19,9 @@ flowchart TB
     Arquivos["Arquivos agrícolas"] --> C["Ferramenta em C · processamento e validação"]
 ```
 
-O controller receberá as requisições HTTP, o service aplicará as regras de negócio e o repository fará o acesso ao PostgreSQL. Essa divisão mantém a regra de área disponível reutilizável quando houver uma API. Python cuidará dos relatórios e C da validação de arquivos.
+A estrutura atual contém apenas o ponto de entrada `com.agroflow.Main` e o modelo `com.agroflow.model.AreaAgricola`. Os pacotes `controller`, `service`, `repository`, `dto`, `config`, `exception` e `security` serão introduzidos somente quando a aplicação ganhar essas responsabilidades.
+
+No estágio planejado, o controller receberá as requisições HTTP, o service aplicará as regras de negócio e o repository fará o acesso ao PostgreSQL. Essa divisão manterá a regra de área disponível reutilizável quando houver uma API. Python cuidará dos relatórios e C da validação de arquivos.
 
 ## Habilidades e aplicação no AgroFlow
 

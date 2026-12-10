@@ -21,11 +21,11 @@ Com um JDK instalado (versão usada na verificação: 21), abra o PowerShell na 
 
 ```powershell
 New-Item -ItemType Directory -Force -Path out | Out-Null
-javac -encoding UTF-8 -d out backend/src/AreaAgricola.java backend/src/Main.java
-java -cp out Main
+javac -encoding UTF-8 -d out backend/src/main/java/com/agroflow/Main.java backend/src/main/java/com/agroflow/model/AreaAgricola.java
+java -cp out com.agroflow.Main
 ```
 
-O exemplo de [Main.java](backend/src/Main.java) usa uma área total de 500 e dois talhões de 200 e 156. A saída esperada é:
+O exemplo de [Main.java](backend/src/main/java/com/agroflow/Main.java) usa uma área total de 500 e dois talhões de 200 e 156. A saída esperada é:
 
 ```text
 A operação é permitida.
@@ -40,7 +40,8 @@ Para experimentar o outro ramo do `if/else`, troque o terceiro argumento de `new
 
 | Pasta | Responsabilidade | Estágio |
 | --- | --- | --- |
-| [backend/](backend/) | Cálculo e verificação de áreas agrícolas | Aplicação Java de console executável |
+| [backend/src/main/java/com/agroflow/](backend/src/main/java/com/agroflow/) | Ponto de entrada da aplicação Java | Implementado |
+| [backend/src/main/java/com/agroflow/model/](backend/src/main/java/com/agroflow/model/) | Objetos e regras do domínio agrícola | Implementado no exercício atual |
 | [analytics/](analytics/) | Análise de dados e relatórios agrícolas em Python | Planejado |
 | [importer/](importer/) | Processamento e validação de arquivos agrícolas em C | Planejado |
 | [frontend/](frontend/) | Interface web em React e TypeScript | Planejado |

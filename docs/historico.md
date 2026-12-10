@@ -9,6 +9,12 @@
 5. **Versionamento.** O repositório Git local foi iniciado na branch `main`. O primeiro registro reúne o código e a documentação desta etapa. Os passos anteriores foram reconstruídos a partir do desenvolvimento acompanhado.
 6. **Portfólio no GitHub.** O projeto ganhou uma capa ilustrada, atalhos de navegação e uma tabela de exemplos no README. O autor escolheu visibilidade pública para o [repositório AgroFlow](https://github.com/gabrielrrsouza-pixel27/AgroFlow).
 
+## Organização em pacotes Java
+
+O backend foi movido para o layout padrão `backend/src/main/java/com/agroflow`. Antes desta reorganização, o módulo Java ainda estava em `backend/src/Java` e o pacote não correspondia à hierarquia das pastas. `AreaAgricola` passou para `com.agroflow.model` e `Main` passou a importar o modelo pelo pacote `com.agroflow`. O esqueleto vazio `Fazenda` foi removido, pois não possuía responsabilidade definida nem código implementado.
+
+A reorganização preservou o `if/else` do autor em `Main`, a regra de ocupação no record `AreaAgricola` e os cálculos de área utilizados e disponíveis. O projeto foi compilado com Java 21 e a saída original foi confirmada novamente. Os próximos pacotes planejados são `controller`, `service`, `repository`, `dto`, `config`, `exception` e `security`, sem criar código antecipadamente para cada responsabilidade.
+
 ## Linha do tempo das versões
 
 Os três primeiros commits são de 10 de dezembro de 2026. As etapas de aprendizado anteriores ao primeiro commit estão descritas acima.

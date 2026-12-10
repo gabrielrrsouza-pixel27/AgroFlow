@@ -1,3 +1,7 @@
+package com.agroflow;
+
+import com.agroflow.model.AreaAgricola;
+
 public class Main {
     public static void main(String[] args) {
         AreaAgricola area = new AreaAgricola(500.0, 200.0, 156.0);
