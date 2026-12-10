@@ -1,6 +1,19 @@
-# AgroFlow
+<h1 align="center"><img src="docs/assets/agroflow.svg" alt="AgroFlow — Gestão de áreas agrícolas" width="100%"></h1>
 
-Projeto de estudo de gestão agrícola com Java como tecnologia principal. A primeira funcionalidade responde a uma pergunta: os dois talhões cabem na área da propriedade?
+<p align="center">
+  <a href="#executar-a-primeira-versão">Executar</a> ·
+  <a href="#estrutura">Explorar o projeto</a> ·
+  <a href="docs/arquitetura.md">Ver arquitetura</a> ·
+  <a href="docs/historico.md">Consultar histórico</a>
+</p>
+
+**Dois talhões cabem na mesma propriedade?** O AgroFlow começou com essa pergunta. A primeira versão, escrita em Java, soma as áreas dos talhões, calcula o espaço disponível e informa se a ocupação é permitida.
+
+| Área da propriedade | Talhão A | Talhão B | Área disponível | Decisão |
+| ---: | ---: | ---: | ---: | --- |
+| 500 | 200 | 156 | 144 | Permitida |
+| 500 | 200 | 300 | 0 | Permitida |
+| 500 | 200 | 301 | −1 | Recusada |
 
 ## Executar a primeira versão
 
@@ -27,11 +40,11 @@ Para experimentar o outro ramo do `if/else`, troque o terceiro argumento de `new
 
 | Pasta | Responsabilidade | Estágio |
 | --- | --- | --- |
-| `backend/` | Cálculo e verificação de áreas agrícolas | Aplicação Java de console executável |
-| `analytics/` | Análise de dados e relatórios agrícolas em Python | Planejado |
-| `importer/` | Processamento e validação de arquivos agrícolas em C | Planejado |
-| `frontend/` | Interface web em React e TypeScript | Planejado |
-| `docs/` | Histórico técnico, arquitetura e habilidades | Documentação disponível |
+| [backend/](backend/) | Cálculo e verificação de áreas agrícolas | Aplicação Java de console executável |
+| [analytics/](analytics/) | Análise de dados e relatórios agrícolas em Python | Planejado |
+| [importer/](importer/) | Processamento e validação de arquivos agrícolas em C | Planejado |
+| [frontend/](frontend/) | Interface web em React e TypeScript | Planejado |
+| [docs/](docs/) | Histórico técnico, arquitetura e habilidades | Documentação disponível |
 
 ## Documentação
 

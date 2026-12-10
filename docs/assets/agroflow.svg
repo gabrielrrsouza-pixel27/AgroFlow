@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="246" viewBox="0 0 1100 246" role="img" aria-labelledby="title desc">
+  <title id="title">AgroFlow</title>
+  <desc id="desc">Gestão de áreas agrícolas. À direita, um mapa ilustrado de talhões e linhas de plantio.</desc>
+  <defs>
+    <pattern id="plantio" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M2 0v12" stroke="#e9f4c2" stroke-opacity=".5" stroke-width="2"/>
+    </pattern>
+    <pattern id="sulcos" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(-34)">
+      <path d="M2 0v15" stroke="#f4e7b6" stroke-opacity=".5" stroke-width="3"/>
+    </pattern>
+    <clipPath id="borda"><rect width="1100" height="246" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#borda)">
+    <rect width="1100" height="246" fill="#133d33"/>
+    <g stroke="#254d3d" stroke-width="6" stroke-linejoin="round">
+      <path d="M735-12h232l-76 131-216-40z" fill="#82a550"/>
+      <path d="M735-12h232l-76 131-216-40z" fill="url(#plantio)"/>
+      <path d="M968-12h149v139l-177 55-48-63z" fill="#466f4e"/>
+      <path d="M674 79l217 40-85 143H571z" fill="#527d50"/>
+      <path d="M674 79l217 40-85 143H571z" fill="url(#sulcos)"/>
+      <path d="M891 119l49 63 177-55v135H806z" fill="#b5ba70"/>
+      <path d="M891 119l49 63 177-55v135H806z" fill="url(#plantio)"/>
+    </g>
+    <path d="M588 255c42-56 65-107 90-161s39-83 53-107" fill="none" stroke="#ebda9f" stroke-width="5"/>
+    <g font-family="Segoe UI, Arial, sans-serif">
+      <text x="52" y="140" fill="#f7f6e9" font-weight="700" font-size="80">AgroFlow</text>
+      <text x="56" y="186" fill="#d7e5c4" font-size="26">Gestão de áreas agrícolas</text>
+    </g>
+  </g>
+</svg>
