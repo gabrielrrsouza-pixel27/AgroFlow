@@ -1,0 +1,14 @@
+.idea/
+*.iml
+out/
+backend/target/
+backend/build/
+backend/.gradle/
+__pycache__/
+.venv/
+importer/build/
+*.o
+*.obj
+node_modules/
+frontend/dist/
+*.tsbuildinfo
