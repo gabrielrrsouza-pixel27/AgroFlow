@@ -7,6 +7,7 @@
 3. **Refatoração.** Os valores e os cálculos passaram para o record [AreaAgricola](../backend/src/AreaAgricola.java). Durante a refatoração, a condição foi movida para um método e a escolha da mensagem passou a usar um operador ternário.
 4. **Decisão do autor.** A verificação explícita com `if/else` voltou para [Main.java](../backend/src/Main.java), junto às mensagens de aprovação e recusa. O record continua responsável pela soma dos talhões e pelo cálculo do saldo.
 5. **Versionamento.** O repositório Git local foi iniciado na branch `main`. O primeiro registro reúne o código e a documentação desta etapa. Os passos anteriores foram reconstruídos a partir do desenvolvimento acompanhado.
+6. **Portfólio no GitHub.** O projeto ganhou uma capa ilustrada, atalhos de navegação e uma tabela de exemplos no README. O autor escolheu visibilidade pública para o [repositório AgroFlow](https://github.com/gabrielrrsouza-pixel27/AgroFlow).
 
 ## Regra implementada
 

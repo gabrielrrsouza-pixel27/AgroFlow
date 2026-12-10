@@ -33,8 +33,8 @@ O controller receberá as requisições HTTP, o service aplicará as regras de n
 | SQL | Consultar tabelas, relacionar registros e calcular indicadores | Planejada |
 | APIs REST | Conectar a interface e a análise de dados ao backend | Planejada |
 | Orientação a objetos | Modelar entidades, interfaces e regras de negócio | Iniciada com o record que representa a área agrícola |
-| Git | Versionar código e documentação | Repositório local iniciado |
-| GitHub | Hospedar o repositório, acompanhar issues e revisar pull requests | Planejada |
+| Git | Versionar código e documentação | Histórico de commits na branch `main` |
+| GitHub | Hospedar o repositório, acompanhar issues e revisar pull requests | Repositório público criado. Issues e pull requests previstos |
 | Docker | Preparar ambientes de desenvolvimento e produção | Planejada |
 | Suporte técnico | Diagnosticar erros, consultar logs e investigar incidentes | Planejada |
 | Engenharia de Software | Descrever requisitos, arquitetura e critérios de qualidade | Iniciada com a regra de área e seus cenários |
