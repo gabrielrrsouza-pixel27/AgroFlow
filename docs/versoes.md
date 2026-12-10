@@ -5,6 +5,20 @@ Abra uma versão para consultar os arquivos alterados e o diff completo. A descr
 ## 10/12/2026
 
 <details>
+<summary>Encapsula a regra de ocupa&#231;&#227;o em AreaAgricola e mant&#233;m o if/else no Main</summary>
+
+<ul>
+<li>Alterado · <code>backend/src/AreaAgricola.java</code></li>
+<li>Alterado · <code>backend/src/Main.java</code></li>
+<li>Alterado · <code>docs/arquitetura.md</code></li>
+<li>Alterado · <code>docs/historico.md</code></li>
+</ul>
+
+[Ver alterações no GitHub](https://github.com/gabrielrrsouza-pixel27/AgroFlow/commit/fe6832388cc5df869e9630903aff452caa6904df)
+
+</details>
+
+<details>
 <summary>Registra as primeiras vers&#245;es e automatiza o hist&#243;rico das pr&#243;ximas mudan&#231;as</summary>
 
 <ul>
