@@ -5,6 +5,22 @@ Abra uma versão para consultar os arquivos alterados e o diff completo. A descr
 ## 10/12/2026
 
 <details>
+<summary>Organiza o backend Java em pacotes por responsabilidade</summary>
+
+<ul>
+<li>Alterado · <code>README.md</code></li>
+<li>Removido · <code>backend/src/AreaAgricola.java</code></li>
+<li>Renomeado · <code>backend/src/Main.java → backend/src/main/java/com/agroflow/Main.java</code></li>
+<li>Criado · <code>backend/src/main/java/com/agroflow/model/AreaAgricola.java</code></li>
+<li>Alterado · <code>docs/arquitetura.md</code></li>
+<li>Alterado · <code>docs/historico.md</code></li>
+</ul>
+
+[Ver alterações no GitHub](https://github.com/gabrielrrsouza-pixel27/AgroFlow/commit/870d5e2f9e49d3b9c9cb289fc086f8f03fec8635)
+
+</details>
+
+<details>
 <summary>Encapsula a regra de ocupa&#231;&#227;o em AreaAgricola e mant&#233;m o if/else no Main</summary>
 
 <ul>
