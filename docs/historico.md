@@ -9,11 +9,23 @@
 5. **Versionamento.** O repositório Git local foi iniciado na branch `main`. O primeiro registro reúne o código e a documentação desta etapa. Os passos anteriores foram reconstruídos a partir do desenvolvimento acompanhado.
 6. **Portfólio no GitHub.** O projeto ganhou uma capa ilustrada, atalhos de navegação e uma tabela de exemplos no README. O autor escolheu visibilidade pública para o [repositório AgroFlow](https://github.com/gabrielrrsouza-pixel27/AgroFlow).
 
-## Regra implementada
+## Linha do tempo das versões
+
+Os três primeiros commits são de 10 de dezembro de 2026. As etapas de aprendizado anteriores ao primeiro commit estão descritas acima.
+
+| Registro | Mudança | Como conferir |
+| --- | --- | --- |
+| Primeira versão executável | O programa soma dois talhões, calcula o saldo e usa o `if/else` escrito pelo autor para aprovar ou recusar a ocupação. Inclui seis cenários verificados. | [Código e documentação da primeira versão](https://github.com/gabrielrrsouza-pixel27/AgroFlow/tree/ce7f36ba2ab34e98e4d59261762973c200b3040e) |
+| Apresentação do portfólio | O README ganhou capa, navegação por pastas e exemplos de ocupação parcial, exata e excessiva. | [Alterações de apresentação](https://github.com/gabrielrrsouza-pixel27/AgroFlow/commit/8906da38ebea599204d1250cd159d6376d48daa6) |
+| Publicação no GitHub | O histórico passou a identificar o repositório público. O plano de habilidades passou a registrar o uso de Git e GitHub. | [Alterações de documentação](https://github.com/gabrielrrsouza-pixel27/AgroFlow/commit/9443b1cc251e03cd1d5297e3dc195a4f799c0ab9) |
+
+O [índice automático de versões](versoes.md) reúne as mudanças publicadas desde o primeiro commit, lista os arquivos afetados e permite abrir o diff no GitHub. Uma publicação com vários commits gera uma entrada para cada um. Commits que só atualizam o próprio índice são omitidos.
+
+## Regra da primeira versão
 
 Todas as áreas usam a mesma unidade. A área utilizada é a soma dos dois talhões. A área disponível é o total menos a área utilizada. Para entrar no `if`, a área total e cada talhão precisam ser positivos, e o saldo precisa ser maior ou igual a zero. Assim, ocupar toda a propriedade é permitido. Após exibir a decisão, o programa imprime os valores calculados, inclusive quando há excesso.
 
-## Verificação executada
+## Verificação da primeira versão
 
 O exemplo do repositório foi compilado e executado com OpenJDK 21.0.13. Para conferir ambos os ramos do `if/else`, também foram compiladas cópias temporárias de `Main.java` variando apenas os três argumentos do construtor. A mensagem e os três valores impressos foram conferidos em cada execução.
 

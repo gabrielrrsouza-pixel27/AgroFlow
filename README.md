@@ -49,6 +49,7 @@ Para experimentar o outro ramo do `if/else`, troque o terceiro argumento de `new
 ## Documentação
 
 - [Histórico de desenvolvimento e cenários verificados](docs/historico.md)
+- [Índice de versões, arquivos alterados e diferenças de código](docs/versoes.md)
 - [Arquitetura proposta e plano de habilidades](docs/arquitetura.md)
 
-O histórico de commits começa com o registro da primeira versão de console na branch `main`. Use `git log --oneline` para consultar os commits e `git status` para conferir alterações locais.
+O índice é gerado a partir da primeira versão e atualizado no GitHub a cada envio à `main`. Ao fazer commit, descreva a mudança em uma frase que você gostaria de encontrar no histórico. Cada entrada usa essa frase e abre a comparação linha a linha. Use `git status` para conferir o que ainda está no seu computador.
