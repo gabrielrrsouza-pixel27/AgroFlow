@@ -39,3 +39,7 @@ O exemplo do repositório foi compilado e executado com OpenJDK 21.0.13. Para co
 | Área total zerada | 0 | 200 | 156 | 356 | −356 | Recusada |
 
 Os comandos para reproduzir o exercício estão no [README](../README.md#executar-a-primeira-versão).
+
+## Encapsulamento da regra de ocupação
+
+As quatro comparações que estavam no `Main` passaram para `AreaAgricola.operacaoPermitida()`. O método retorna um booleano e o `if/else` do autor escolhe a mensagem no console. O exemplo original foi executado e os seis cenários da tabela acima foram conferidos diretamente no novo método.

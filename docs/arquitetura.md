@@ -2,7 +2,7 @@
 
 ## Ponto de partida
 
-Hoje, `Main` cria uma `AreaAgricola`, consulta seus cálculos e verifica se os talhões cabem na propriedade. Os dados do exemplo ficam em memória durante a execução. O próximo desenho descreve a arquitetura proposta para quando o projeto evoluir para uma aplicação web.
+Hoje, `AreaAgricola` calcula as áreas e verifica as condições de ocupação em `operacaoPermitida()`. O `Main` cria a área do exemplo e usa o resultado no seu `if/else` para exibir a mensagem correspondente. Os dados ficam em memória durante a execução.
 
 ## Arquitetura proposta
 
