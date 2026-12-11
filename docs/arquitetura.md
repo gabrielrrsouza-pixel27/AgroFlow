@@ -1,47 +1,90 @@
-# Arquitetura e plano de habilidades
+# Arquitetura do AgroFlow
 
-## Ponto de partida
+## Estado atual
 
-Hoje, `AreaAgricola` calcula as áreas e verifica as condições de ocupação em `operacaoPermitida()`. O `Main`, no pacote `com.agroflow`, cria a área do exemplo e usa o resultado no seu `if/else` para exibir a mensagem correspondente. O código está organizado no padrão Java `backend/src/main/java`, com o domínio em `com.agroflow.model`. Os dados ficam em memória durante a execução.
-
-## Arquitetura proposta
-
-O backend será um monólito modular em Java com Spring Boot. A interface e a ferramenta de análise consultarão a API do backend. O importador terá execução independente.
+O AgroFlow é um monólito modular para gestão agrícola, executado localmente com Docker Compose. O backend Java 21 expõe uma API REST; PostgreSQL armazena os registros; o frontend React consome a API; Analytics em Python consulta os relatórios autorizados; o importador em C valida arquivos CSV de forma independente.
 
 ```mermaid
-flowchart TB
-    Web["Interface web · React e TypeScript"] -->|HTTPS / REST| Controller
-    Python["Python · análise e relatórios"] -->|Consumo da API| Controller
-    subgraph Backend["Backend principal · Java e Spring Boot"]
-        Controller --> Service --> Repository
-    end
-    Repository --> Banco[(PostgreSQL)]
-    Arquivos["Arquivos agrícolas"] --> C["Ferramenta em C · processamento e validação"]
+flowchart LR
+    Browser["React · TypeScript"] -->|REST · JWT| API["Spring Boot · MVC"]
+    API --> Service["Gestão · validação · transações"]
+    Service --> DB[("PostgreSQL · Flyway")]
+    Python["Analytics · Python"] -->|REST · JWT| API
+    CSV["CSV local"] --> C["Importer · C17"]
 ```
 
-A estrutura atual contém apenas o ponto de entrada `com.agroflow.Main` e o modelo `com.agroflow.model.AreaAgricola`. Os pacotes `controller`, `service`, `repository`, `dto`, `config`, `exception` e `security` serão introduzidos somente quando a aplicação ganhar essas responsabilidades.
+A interface inicia em `http://localhost:8088`. O Swagger UI fica em `/swagger-ui/index.html` e a verificação de saúde em `/actuator/health`.
 
-No estágio planejado, o controller receberá as requisições HTTP, o service aplicará as regras de negócio e o repository fará o acesso ao PostgreSQL. Essa divisão manterá a regra de área disponível reutilizável quando houver uma API. Python cuidará dos relatórios e C da validação de arquivos.
+## Responsabilidades implementadas
 
-## Habilidades e aplicação no AgroFlow
+| Módulo | Responsabilidade atual |
+| --- | --- |
+| `backend/src/main/java/com/agroflow/AgroFlowApplication.java` | Inicializa o Spring Boot. |
+| `com.agroflow.gestao` | DTOs validados, endpoints, regras de fazendas/talhões/safras/insumos/despesas/colheitas, movimentação de estoque, consultas do dashboard e erros HTTP. |
+| `com.agroflow.seguranca` | Cadastro e login, BCrypt, emissão e validação de JWT, perfis e resolução do titular dos dados. |
+| `com.agroflow.model` | Record `AreaAgricola` do exercício original e classe `Fazenda` de domínio. A persistência operacional de fazendas e demais registros está no serviço SQL. |
+| `backend/src/main/resources/db/migration` | Esquema PostgreSQL e vínculos entre usuários, fazendas, talhões, safras, despesas, colheitas e estoque. |
+| `frontend/src` | Rotas de acesso, painel, cadastros, filtros, perfil, configurações e interface responsiva em português. TanStack Query sincroniza os dados da API. |
+| `analytics` | Consulta os relatórios autorizados e exporta produção para CSV e gráfico PNG. |
+| `importer/src/importer.c` | Lê CSV delimitado por ponto e vírgula e separa registros válidos e erros. |
+| `docker-compose.yml` | Inicia frontend, backend e PostgreSQL com health checks e volume persistente. |
 
-| Habilidade | Aplicação | Situação nesta etapa |
-| --- | --- | --- |
-| Java | Desenvolver o backend | Em uso no exercício de áreas |
-| Spring Boot | Construir a aplicação web principal | Planejada |
-| Python | Analisar dados agrícolas e gerar relatórios | Planejada |
-| C | Processar e validar arquivos agrícolas | Planejada |
-| PostgreSQL | Armazenar dados e consultar registros | Planejada |
-| SQL | Consultar tabelas, relacionar registros e calcular indicadores | Planejada |
-| APIs REST | Conectar a interface e a análise de dados ao backend | Planejada |
-| Orientação a objetos | Modelar entidades, interfaces e regras de negócio | Iniciada com o record que representa a área agrícola |
-| Git | Versionar código e documentação | Histórico de commits na branch `main` |
-| GitHub | Hospedar o repositório, acompanhar issues e revisar pull requests | Repositório público criado. Issues e pull requests previstos |
-| Docker | Preparar ambientes de desenvolvimento e produção | Planejada |
-| Suporte técnico | Diagnosticar erros, consultar logs e investigar incidentes | Planejada |
-| Engenharia de Software | Descrever requisitos, arquitetura e critérios de qualidade | Iniciada com a regra de área e seus cenários |
-| Resolução de problemas | Investigar comportamentos e implementar correções | Praticada na verificação dos limites de área |
-| Organização | Manter documentação, planejar backlog e sprints | Estrutura e documentação iniciadas; backlog e sprints previstos |
-| Comunicação | Explicar decisões e apresentar o projeto tecnicamente | Iniciada com o README e o histórico |
+## Persistência e segurança
 
-SOLID e Clean Code serão introduzidos conforme surgirem novas responsabilidades. Os cenários documentados da regra de área servirão de base para testes automatizados. Segurança, CI/CD e cloud computing entrarão gradualmente com a evolução da API e da entrega da aplicação.
+Flyway controla as migrations. Hibernate valida o esquema (`ddl-auto: validate`); o domínio agrícola usa SQL parametrizado com `NamedParameterJdbcTemplate`, e a conta de usuário usa Spring Data JPA. As mutações de negócio são transacionais. Um bloqueio da linha do produtor serializa operações críticas concorrentes e as chaves estrangeiras compostas impedem vínculos entre titulares diferentes.
+
+As rotas protegidas exigem JWT assinado com HS256. O segredo vem de `JWT_SECRET`; senhas são armazenadas com BCrypt. Cada consulta e alteração usa o titular autenticado. Tokens expirados, contas inativas ou divergências entre as claims e a conta persistida são rejeitados. O cadastro público cria produtores; produtores podem cadastrar operadores. Não há fluxo para provisionar o primeiro perfil `ADMIN`.
+
+## Estrutura relevante
+
+```text
+backend/
+  pom.xml
+  src/main/java/com/agroflow/
+    AgroFlowApplication.java
+    gestao/
+    model/
+    seguranca/
+  src/main/resources/
+    application.yaml
+    db/migration/
+  src/test/java/com/agroflow/
+frontend/
+  src/
+  tests/
+analytics/
+importer/
+docs/
+.github/workflows/verificacao.yml
+```
+
+## Regras demonstradas
+
+- Área positiva e soma dos talhões limitada pela área da fazenda.
+- Talhões, safras, despesas e colheitas vinculados a registros do mesmo produtor.
+- Safras encerradas não recebem novas despesas ou colheitas.
+- Datas de colheita respeitam o plantio e a previsão; área colhida não ultrapassa o talhão.
+- Saldo de estoque não fica negativo; cada entrada ou saída é registrada na mesma transação.
+- Indicadores usam `NULLIF` para proteger divisões por zero.
+- Exclusões respeitam os vínculos do banco; o histórico de estoque não pode ser apagado pela API.
+
+## Escopo e próximos passos
+
+A plataforma cobre o fluxo básico de fazendas, talhões, safras, insumos, despesas, colheitas, estoque e relatórios. O dashboard apresenta 12 indicadores calculados a partir da API, além das séries de despesas, distribuição por cultura e produtividade por fazenda. Ainda não há mapa interativo, integração meteorológica, testes automatizados de componentes React, fluxo de provisionamento administrativo nem implantação pública verificada. O arquivo `compose.producao.yml` é uma preparação; não representa serviço publicado ou domínio ativo.
+
+As competências listadas descrevem a ênfase planejada de cada tecnologia no desenvolvimento, não uma avaliação do domínio atual do estudante.
+
+| Competência | Uso planejado ou atual |
+| --- | --- |
+| Java e Spring Boot | API, autenticação e regras de negócio do MVP. |
+| PostgreSQL e SQL | Persistência relacional, migrations e indicadores. |
+| Orientação a objetos | Modelos e separação de responsabilidades do domínio. |
+| APIs REST e segurança | Integração autenticada entre frontend, backend e Analytics. |
+| React e TypeScript | Interface de gestão e dashboard. |
+| Git e GitHub | Histórico de mudanças e workflow de integração contínua configurado. |
+| Docker e DevOps | Ambiente local reproduzível e automação de verificações. |
+| Testes automatizados | Testes de regra, persistência e fluxo de API; ampliar os testes de UI. |
+| Python | Consumo da API e geração de relatórios. |
+| Linguagem C | Validação de CSV para importação. |
+
+Consulte [Requisitos](requisitos.md), [Decisões arquiteturais](decisoes-arquiteturais.md), [Diagramas UML](diagramas.md), [Regras de negócio](regras-de-negocio.md), [Modelagem de dados](modelagem.md), [Instalação e produção](producao.md), [Guia de estudos](GUIA-DE-ESTUDOS.md) e [Histórico](historico.md) para contratos, comandos, decisões e resultados de verificação.

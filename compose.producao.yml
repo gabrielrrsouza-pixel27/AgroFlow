@@ -1,0 +1,23 @@
+services:
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80","443:443"]
+    environment:
+      AGROFLOW_DOMINIO: ${AGROFLOW_DOMINIO:?Informe o domínio}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificados:/data
+      - config_proxy:/config
+    depends_on:
+      frontend:
+        condition: service_healthy
+  frontend:
+    restart: unless-stopped
+  backend:
+    restart: unless-stopped
+  db:
+    restart: unless-stopped
+volumes:
+  certificados:
+  config_proxy:

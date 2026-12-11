@@ -4,8 +4,8 @@
 
 1. **Organização do projeto.** Foram criadas as pastas `backend/`, `analytics/`, `importer/`, `frontend/` e `docs/`. O módulo Java que estava em `main/` passou para `backend/`. As referências de módulos do IntelliJ foram ajustadas. O projeto ganhou um README e um `.gitignore` para configurações locais da IDE, saídas de compilação e dependências.
 2. **Primeiro exercício em Java.** O autor do projeto definiu a área total e as áreas de dois talhões, somou as áreas utilizadas, calculou o saldo e escreveu um `if/else` para decidir se a operação era permitida. O programa também exibia as três áreas no console.
-3. **Refatoração.** Os valores e os cálculos passaram para o record [AreaAgricola](../backend/src/AreaAgricola.java). Durante a refatoração, a condição foi movida para um método e a escolha da mensagem passou a usar um operador ternário.
-4. **Decisão do autor.** A verificação explícita com `if/else` voltou para [Main.java](../backend/src/Main.java), junto às mensagens de aprovação e recusa. O record continua responsável pela soma dos talhões e pelo cálculo do saldo.
+3. **Refatoração.** Os valores e os cálculos passaram para o record [AreaAgricola](../backend/src/main/java/com/agroflow/model/AreaAgricola.java). Durante a refatoração, a condição foi movida para um método e a escolha da mensagem passou a usar um operador ternário.
+4. **Decisão do autor.** A verificação explícita com `if/else` voltou para [Main.java](../backend/src/main/java/com/agroflow/Main.java), junto às mensagens de aprovação e recusa. O record continua responsável pela soma dos talhões e pelo cálculo do saldo.
 5. **Versionamento.** O repositório Git local foi iniciado na branch `main`. O primeiro registro reúne o código e a documentação desta etapa. Os passos anteriores foram reconstruídos a partir do desenvolvimento acompanhado.
 6. **Portfólio no GitHub.** O projeto ganhou uma capa ilustrada, atalhos de navegação e uma tabela de exemplos no README. O autor escolheu visibilidade pública para o [repositório AgroFlow](https://github.com/gabrielrrsouza-pixel27/AgroFlow).
 
@@ -44,8 +44,18 @@ O exemplo do repositório foi compilado e executado com OpenJDK 21.0.13. Para co
 | Talhão B negativo | 500 | 200 | −1 | 199 | 301 | Recusada |
 | Área total zerada | 0 | 200 | 156 | 356 | −356 | Recusada |
 
-Os comandos para reproduzir o exercício estão no [README](../README.md#executar-a-primeira-versão).
+Os comandos para reproduzir o exercício estão no [README](../README.md#executar-localmente).
 
 ## Encapsulamento da regra de ocupação
 
 As quatro comparações que estavam no `Main` passaram para `AreaAgricola.operacaoPermitida()`. O método retorna um booleano e o `if/else` do autor escolhe a mensagem no console. O exemplo original foi executado e os seis cenários da tabela acima foram conferidos diretamente no novo método.
+
+## MVP integrado
+
+**Comportamento anterior:** a documentação e o README ainda apresentavam o AgroFlow como um exercício Java executado somente no console, embora a pasta de trabalho já contivesse uma implementação integrada de backend, frontend e módulos auxiliares.
+
+**O que mudou:** o README e a arquitetura passaram a descrever o estado real do MVP. Foram acrescentados requisitos funcionais e não funcionais, decisões arquiteturais, diagramas UML, regras de negócio, modelagem do PostgreSQL e licença MIT. O dashboard passou de quatro para doze indicadores reais já fornecidos pela API, com teste de contrato no frontend. O frontend separa o pacote de gráficos dos demais vendors para reduzir o maior bundle JavaScript de 781 kB para 449 kB; o chunk de gráficos ficou com 315 kB. O exercício original e o `if/else` foram preservados.
+
+**Verificações executadas:** `docker compose up --build -d --wait` construiu as imagens e marcou PostgreSQL, backend e frontend como saudáveis. `mvn verify` passou, incluindo seis cenários de `AreaAgricolaTest` e `PersistenciaTest` com PostgreSQL 17/Testcontainers; no Docker Desktop, foi necessário usar `TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal` e desativar Ryuk somente para a execução local. `python scripts/testar_api.py` passou no fluxo integrado de autenticação, isolamento entre contas, áreas, safras, despesas, colheitas, concorrência de estoque e indicadores. Os testes do frontend passaram em 3 casos e o build TypeScript/Vite foi concluído; o teste de contrato confirma os 12 indicadores do dashboard. O teste Python passou em 1 caso. O importer foi compilado com GCC 14 e warnings estritos; a execução separou corretamente a fazenda válida da linha inválida do CSV de exemplo. Na interface, cadastro de conta e fazenda foram exercitados no navegador; o painel mostrou todos os indicadores com dados persistidos e a visualização móvel não apresentou rolagem horizontal. A sintaxe do Compose de produção também foi validada com domínio reservado.
+
+**Pendências de verificação e produto:** os testes automatizados de UI ainda são pequenos e não substituem uma suíte de navegador. A máquina não tinha Maven/npm no PATH, Pandas instalado ou GCC Windows funcional; as verificações correspondentes foram executadas em contêineres Linux. O workflow remoto ainda não foi executado no GitHub. A sintaxe do Compose de produção foi validada localmente com o domínio reservado `agroflow.example.org`, mas nenhum servidor foi provisionado e o projeto não possui URL pública. Mapa interativo, integração meteorológica e provisionamento do primeiro administrador continuam fora do MVP.

@@ -12,3 +12,5 @@ importer/build/
 node_modules/
 frontend/dist/
 *.tsbuildinfo
+.env
+relatorios/

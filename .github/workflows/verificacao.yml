@@ -1,0 +1,31 @@
+name: Verificação da plataforma
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integracao:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: mvn -B -f backend/pom.xml verify
+      - run: npm ci && npm audit --audit-level=high && npm test && npm run build
+        working-directory: frontend
+      - run: pip install -r analytics/requirements.txt && python -m unittest discover -s analytics
+      - run: python -m unittest discover -s importer
+      - run: python scripts/configurar.py && docker compose up --build -d --wait
+      - run: python scripts/testar_api.py
+      - run: docker compose down
+        if: always()
