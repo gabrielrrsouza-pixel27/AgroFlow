@@ -11,7 +11,7 @@ Aplicação de gestão agrícola para organizar fazendas, talhões, safras, desp
 - Validação de área disponível, vínculos entre registros e titularidade dos dados.
 - Movimentação de estoque com histórico e bloqueio de saldo negativo.
 - Painel e relatórios de despesas, produção, custos e produtividade.
-- Módulo Python para exportar relatórios e importador em C17 para arquivos CSV.
+- Módulo Python que consulta a API e exporta produção para CSV e gráfico PNG; importador em C17 que valida arquivos CSV.
 
 ## Exemplo de uso da API
 
@@ -68,7 +68,7 @@ docker compose down
 
 ## Testes e verificações
 
-O backend usa Java 21 e Maven; o teste de persistência inicia PostgreSQL 17 com Testcontainers, portanto o Docker precisa estar ativo. O frontend usa Node.js 22 e npm. O workflow também executa os testes Python e o fluxo da API.
+O backend usa Java 21 e Maven; o teste de persistência inicia PostgreSQL 17 com Testcontainers, portanto o Docker precisa estar ativo. O frontend usa Node.js 22 e npm; os testes do importador exigem um compilador C17, como GCC. O workflow também executa os testes Python e o fluxo da API.
 
 Na raiz do repositório:
 
